@@ -38,7 +38,7 @@ def from_session(session, notes, lang):
     extra = lambda k: [{**s, **{f: os.path.join(folder, s[f]) for f in ('image', 'after') if s.get(f)}} for s in N.get(k, [])]
     closing = N.get('closing') or N.get('summary') or []
     return {'title': N.get('title') or os.path.basename(session), 'goal': N.get('goal', ''), 'app': N.get('app', ''), 'closing': [closing] if isinstance(closing, str) else closing,
-            'say': N.get('say'), 'tone': N.get('tone'), 'closing_say': N.get('closing_say'), 'scenes': extra('opening') + scenes + extra('ending')}
+            'say': N.get('say'), 'voice': N.get('voice'), 'tone': N.get('tone'), 'closing_voice': N.get('closing_voice'), 'closing_say': N.get('closing_say'), 'scenes': extra('opening') + scenes + extra('ending')}
 
 
 def wrap(d, text, font, width):
@@ -207,12 +207,12 @@ def build(data, out, lang='en', wallpaper=None, audio=None, speaker=None, count=
         raise ValueError('the training video needs ffmpeg: put it on the PATH or in ADT_FFMPEG')
     os.makedirs(out, exist_ok=True)
     wall, total = F.wallpaper(wallpaper, SIZE), len(data['scenes'])
-    L = [dict(title=data['title'], say=data.get('say') or data['goal'], show=[card(t['kind'] + (' · ' + data['app'] if data.get('app') else ''), data['title'], [data['goal']])])]
+    L = [dict(title=data['title'], say=data.get('say') or data['goal'], voice=data.get('voice'), show=[card(t['kind'] + (' · ' + data['app'] if data.get('app') else ''), data['title'], [data['goal']])])]
     for i, s in enumerate(data['scenes'], 1):
         make = lambda p, mark=None: screen(wall, data.get('app') or 'A', p, mark, i, total, s['title'], s.get('say', ''), s.get('code'))
         L.append(dict(title=s['title'], say=s.get('say') or s['title'], voice=s.get('voice'), tone=s.get('tone'), show=[make(s.get('image'), s.get('mark'))] + ([make(s['after'])] if s.get('after') else []), motion=[make(p) for p in s.get('motion', [])]))
     if data.get('closing'):
-        L.append(dict(title=t['end'], say=data.get('closing_say') or ' '.join(data['closing']), show=[card(t['kind'], t['end'], data['closing'], False)]))
+        L.append(dict(title=t['end'], say=data.get('closing_say') or ' '.join(data['closing']), voice=data.get('closing_voice'), show=[card(t['kind'], t['end'], data['closing'], False)]))
     who, cache = None, os.path.join(out, 'voice_cache')
     texts = [x.get('voice') or x['say'] for x in L]
     service = bool(speaker) and speaker.startswith('elevenlabs:')

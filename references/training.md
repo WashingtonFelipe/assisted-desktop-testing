@@ -54,5 +54,5 @@ Pictures taken by another tool also work, without a session: `adt.py training --
 - One sentence per step, and say what to do: "Click Save".
 - Show what the app refuses too, with the message on the screen.
 - Use sample data only.
-- If the narrator reads an acronym badly, put the right sound in `voice` of an `opening` or `ending` scene, or in the step. The caption keeps the text of `say`.
+- If the narrator reads an acronym badly, put the right sound in `voice` of an `opening` or `ending` scene, or in the step. For the first and the last screen, use `voice` and `closing_voice` in the notes. The caption keeps the text of `say`.
 - Watch and listen to the whole video before you deliver it. If you cannot listen, tell the user that nobody has listened to it yet.

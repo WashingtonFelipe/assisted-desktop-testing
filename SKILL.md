@@ -6,7 +6,7 @@ compatibility: Windows 10 or 11, Python 3.9+, pywin32, Pillow and pywinauto (ins
 metadata:
   author: "Washington Felipe Espírito Santo"
   company: "OraSystems"
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # Assisted desktop testing
@@ -64,12 +64,12 @@ Follow the order. Each stage feeds the next one.
    If it answers that the picture is empty, stop and start again with `--aside`. Web and back end: [references/web-and-api.md](references/web-and-api.md).
 7. **Drive.** Send `[{"action": "tree"}]`, look at the picture, send a few steps, look again. Never write a long script for a screen you have not seen. Step reference: [references/steps.md](references/steps.md).
 8. **Prove.** A test without `check` has no verdict. Check the screen and also the place where the app stores the data: a file, the database, the log, or the back end. What the screen refuses, try against the back end too.
-9. **Fix and repeat**, if the user asked for changes. Fix the cause in the project's own style, build, and run the whole path again in a new session. Keep the failed session, because it is the evidence of the problem.
+9. **Return the result, and continue from it.** `adt.py result --session DIR` says what passed, what failed, with expected, observed and picture, and what to do next. If something failed, find the cause. If the user asked for fixes, fix it in the project's own style, build, restore the test data and run `adt.py retest --from DIR --session NEW`: the same steps again, compared with the round before (fixed, broken, still failing). Repeat until it passes. Stop and report when the same check fails in three rounds. Without permission to change the source, return the cause and the proposed change, and wait. See [references/rounds.md](references/rounds.md).
 10. **Document.** Write `notes.json` and run `adt.py finish --project PROJECT --session DIR --notes notes.json --lang pt-BR`. It creates the manual and the presentation (HTML and PDF), the film (GIF and MP4) and the entry in the history. See [references/documentation.md](references/documentation.md).
 11. **Training video**, when the user wants to teach the process. `adt.py training --session DIR --notes notes.json --lang pt-BR --out FOLDER`. The default has captions only. Add `--voice auto` to have it narrated by a voice of Windows, offline, or `--voice elevenlabs:VOICE_ID` for a natural voice with the account of the user. See [references/training.md](references/training.md).
 12. **Learn.** Record each thing that surprised you with `adt.py learn`. See [references/learning.md](references/learning.md).
 13. **Suggest.** `adt.py suggest --project PROJECT` lists what would make this project easier to test, with the evidence. Show the two or three that matter most, with the code before and after, and stop. See [references/improving.md](references/improving.md).
-14. **Report.** What was tested, the result, what was found, what was not tested, and where the documents are.
+14. **Report.** The result first. Then each check that passed, each one that failed with its cause, what changed from one round to the next, what was not tested, and where the documents are.
 
 Close the app with `adt.py stop --session DIR` even when the test fails.
 

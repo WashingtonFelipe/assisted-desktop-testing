@@ -1,17 +1,17 @@
 """Builds the two documents of a session: a MANUAL (to follow step by step) and a PRESENTATION (to show to people), in HTML and PDF."""
 import base64, html, io, json, os, shutil, subprocess, tempfile
 from PIL import Image
-import adt_film
+import adt_film, adt_result
 
 T = {'en': dict(manual='MANUAL', deck='PRESENTATION', contents='Contents', summary='Summary', how='How this project is built', tech='How the test was done', steps='Step by step',
                 checks='Checks', findings='What was found', changed='Changes made', learned='What was learned', limits='What was not tested', result='Result', expected='Expected',
                 observed='Observed', step='Step', passed='PASSED', failed='FAILED', noverdict='NO VERDICT', stopped='Stopped', film='The test running', none='No check was recorded: this document shows actions, not a verdict.',
-                app='Application', when='Date', steps_n='steps', checks_n='checks passed', target='The red frame marks the control used.', eye=' (read in the picture)', shown='on screen', hidden='not on screen', of='of',
+                rounds='Rounds until it passed', round='Round', fails='What failed', clean='Nothing', app='Application', when='Date', steps_n='steps', checks_n='checks passed', target='The red frame marks the control used.', eye=' (read in the picture)', shown='on screen', hidden='not on screen', of='of',
                 prof=dict(lang='Languages', ui='Interface', arch='Architecture', code='Code beside the screens', enc='File encoding', read='Read before changing', build='Build')),
      'pt-BR': dict(manual='MANUAL', deck='APRESENTAÇÃO', contents='Conteúdo', summary='Resumo', how='Como este projeto é feito', tech='Como o teste foi feito', steps='Passo a passo',
                    checks='Conferências', findings='O que foi encontrado', changed='Alterações feitas', learned='O que foi aprendido', limits='O que não foi testado', result='Resultado',
                    expected='Esperado', observed='Obtido', step='Passo', passed='APROVADO', failed='REPROVADO', noverdict='SEM VEREDITO', stopped='Parou', film='O teste rodando',
-                   none='Nenhuma conferência foi registrada: este documento mostra ações, não um veredito.', app='Aplicação', when='Data', steps_n='passos', checks_n='conferências aprovadas',
+                   none='Nenhuma conferência foi registrada: este documento mostra ações, não um veredito.', rounds='As rodadas até dar certo', round='Rodada', fails='O que falhou', clean='Nada', app='Aplicação', when='Data', steps_n='passos', checks_n='conferências aprovadas',
                    target='O quadro vermelho marca o controle usado.', eye=' (lido na imagem)', shown='aparece na tela', hidden='não aparece na tela', of='de',
                    prof=dict(lang='Linguagens', ui='Interface', arch='Arquitetura', code='Código junto das telas', enc='Codificação dos arquivos', read='Ler antes de alterar', build='Compilação'))}
 BASE = '''*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#16202e;background:#f3f4fa;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -134,6 +134,10 @@ def build(session, notes, lang='en', out=None, profile=None, film=True, wallpape
         esc(label(r)), *map(esc, values(r, t)), 'ok' if r['ok'] else 'bad', t['passed'] if r['ok'] else t['failed'])
     head = (t['checks'], t['expected'], t['observed'], t['result'])
 
+    chain = [(s, adt_result.config(s)['started'], list(adt_result.outcome(s).values())) for s in adt_result.rounds(session)]
+    story = table % (t['round'], t['when'], t['fails'], t['result'], ''.join('<tr><td>%d</td><td>%s</td><td>%s</td><td><span class="chip %s">%s</span></td></tr>' % (
+        i, esc(when), '<br>'.join(esc(x['title']) for x in v if not x['ok']) or t['clean'], *(('ok', t['passed']) if all(x['ok'] for x in v) else ('bad', t['failed']))) for i, (_, when, v) in enumerate(chain, 1))) if len(chain) > 1 else ''
+
     # ---- manual
     S = []
     add = lambda key, body: S.append((t[key], body)) if body else None
@@ -151,6 +155,7 @@ def build(session, notes, lang='en', out=None, profile=None, film=True, wallpape
             '' if r['ok'] or r in checks else '<p>%s</p>' % esc(r.get('error', '')), ''.join('<p class="hint">%s</p>' % esc(x) for x in r.get('problems', [])) + ''.join('<img loading="lazy" alt="%s" src="%s">' % (esc(label(r)), picture(shot(p), 1200)) for p in pics))
     add('steps', '<p class="hint">%s</p>' % t['target'] + steps)
     add('checks', '<div class="card" style="padding:0">%s</div>' % (table % (*head, ''.join(map(row, checks)))) if checks else '<p class="p">%s</p>' % t['none'])
+    add('rounds', '<div class="card" style="padding:0">%s</div>' % story if story else '')
     for x in N.get('sections', []):                                          # extra subjects, for example how to use the tool
         S.append((x['title'], rich(x['items'])))
     for key, field in (('findings', 'findings'), ('changed', 'changes'), ('learned', 'learned'), ('limits', 'not_tested')):
@@ -181,6 +186,8 @@ def build(session, notes, lang='en', out=None, profile=None, film=True, wallpape
             slide('%s %d %s %d' % (t['step'], k, t['of'], len(show)), label(r), '<div class="shot"><img alt="%s" src="%s"></div>' % (esc(label(r)), picture(shot(p), 1400)))
     for part in share(checks, 7):
         slide(t['result'], t['checks'], table % (*head, ''.join(map(row, part))))
+    if story:
+        slide(t['result'], t['rounds'], story)
     for x in N.get('sections', []):
         section(None, x['items'], x['title'])
     for key, field in (('findings', 'findings'), ('changed', 'changes'), ('learned', 'learned'), ('limits', 'not_tested')):

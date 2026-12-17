@@ -46,6 +46,8 @@ With ElevenLabs:
    {"title": "Ask in your own words", "code": "> Test the orders screen", "say": "Start by asking for the test."}
    ```
 
+   `"motion": ["p1.png", "p2.png"]` shows pictures in sequence between `image` and `after`, ten per second: for example, the pages of the manual being turned.
+
 Pictures taken by another tool also work, without a session: `adt.py training --scenes scenes.json --out FOLDER`, with `{"title": "...", "goal": "...", "closing": ["..."], "scenes": [{"image": "a.png", "title": "...", "say": "...", "mark": [x, y, width, height]}]}`.
 
 ## Make it good

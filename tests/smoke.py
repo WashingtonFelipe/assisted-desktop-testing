@@ -36,10 +36,23 @@ def main():
         run('desktop', ['--exe', exe], json.load(f), ['15% off: this one finds the bug'])
     lazbuild = shutil.which('lazbuild') or r'C:\lazarus\lazbuild.exe'
     if os.path.isfile(lazbuild):
-        src = shutil.copytree(os.path.join(ROOT, 'assets', 'sample-lazarus'), os.path.join(TMP, 'lazarus'))
+        src = shutil.copytree(os.path.join(ROOT, 'assets', 'sample-lazarus'), os.path.join(TMP, 'lazarus_src'))
         subprocess.run([lazbuild, '--pcp=' + os.path.join(TMP, 'pcp'), os.path.join(src, 'products.lpi')], check=True, stdout=subprocess.DEVNULL)
         with open(os.path.join(ROOT, 'examples', 'lazarus', 'steps.json'), encoding='utf-8') as f:
-            run('lazarus', ['--exe', os.path.join(src, 'bin', 'products.exe')], json.load(f), ['A negative price is refused: this one finds the bug'])
+            bug = 'A negative price is refused: this one finds the bug'
+            run('lazarus', ['--exe', os.path.join(src, 'bin', 'products.exe')], json.load(f), [bug])
+        first = adt('result', '--session', os.path.join(TMP, 'lazarus'))
+        with open(os.path.join(src, 'umain.pas'), encoding='utf-8') as f:          # the fix, then the second round
+            code = f.read()
+        rule = 'if not TryStrToFloat(EdPrice.Text, Price, F) then'
+        with open(os.path.join(src, 'umain.pas'), 'w', encoding='utf-8') as f:
+            f.write(code.replace(rule, rule.replace(' then', ' or (Price < 0) then')))
+        subprocess.run([lazbuild, '--pcp=' + os.path.join(TMP, 'pcp'), '-B', os.path.join(src, 'products.lpi')], check=True, stdout=subprocess.DEVNULL)
+        os.remove(os.path.join(src, 'bin', 'products.csv'))
+        second = adt('retest', '--from', os.path.join(TMP, 'lazarus'), '--session', os.path.join(TMP, 'lazarus2'))
+        print('rounds', first['verdict'], '->', second.get('verdict'), 'fixed:', second.get('fixed'))
+        if (first['verdict'], second.get('verdict'), second.get('fixed')) != ('failed', 'passed', [bug]):
+            sys.exit('the second round should fix only the bug: %s' % second)
     else:
         print('lazarus skipped: lazbuild not found')
     with open(os.path.join(ROOT, 'examples', 'web-and-api', 'steps.json'), encoding='utf-8') as f:

@@ -6,7 +6,7 @@ Scenes come from a session (the steps already recorded) or from a scenes file, s
      "scenes": [{"image": "a.png", "after": "b.png", "title": "Click Save", "say": "What the voice says", "mark": [x, y, width, height]},
                 {"code": "python adt.py scan PROJECT", "title": "...", "say": "..."}]}
 
-A scene shows a picture or, with "code", a terminal. "voice" replaces "say" for the narrator only, to spell what reads badly.
+A scene shows a picture or, with "code", a terminal. "motion" is a list of pictures shown between "image" and "after", ten per second. "voice" replaces "say" for the narrator only, to spell what reads badly.
 In notes.json, "opening" and "ending" are lists of scenes shown before and after the steps of the session.
 
 Narrator: without an option the video has captions only. --voice auto uses a voice of Windows in the language of the video, offline and free.
@@ -35,7 +35,7 @@ def from_session(session, notes, lang):
             continue
         scenes.append({'image': path(r.get('before') or r['shot']), 'after': path(r['shot']) if r.get('before') else None, 'motion': [path(p) for p, _ in F.motion(r, FPS)], 'title': F.name(s, t), 'say': s.get('say', ''), 'voice': s.get('voice'), 'tone': s.get('tone')})
     folder = os.path.dirname(os.path.abspath(notes)) if notes else ''
-    extra = lambda k: [{**s, **{f: os.path.join(folder, s[f]) for f in ('image', 'after') if s.get(f)}} for s in N.get(k, [])]
+    extra = lambda k: [{**s, **{f: os.path.join(folder, s[f]) for f in ('image', 'after') if s.get(f)}, **({'motion': [os.path.join(folder, p) for p in s['motion']]} if s.get('motion') else {})} for s in N.get(k, [])]
     closing = N.get('closing') or N.get('summary') or []
     return {'title': N.get('title') or os.path.basename(session), 'goal': N.get('goal', ''), 'app': N.get('app', ''), 'closing': [closing] if isinstance(closing, str) else closing,
             'say': N.get('say'), 'voice': N.get('voice'), 'tone': N.get('tone'), 'closing_voice': N.get('closing_voice'), 'closing_say': N.get('closing_say'), 'scenes': extra('opening') + scenes + extra('ending')}
@@ -209,8 +209,8 @@ def build(data, out, lang='en', wallpaper=None, audio=None, speaker=None, count=
     wall, total = F.wallpaper(wallpaper, SIZE), len(data['scenes'])
     L = [dict(title=data['title'], say=data.get('say') or data['goal'], voice=data.get('voice'), show=[card(t['kind'] + (' · ' + data['app'] if data.get('app') else ''), data['title'], [data['goal']])])]
     for i, s in enumerate(data['scenes'], 1):
-        make = lambda p, mark=None: screen(wall, data.get('app') or 'A', p, mark, i, total, s['title'], s.get('say', ''), s.get('code'))
-        L.append(dict(title=s['title'], say=s.get('say') or s['title'], voice=s.get('voice'), tone=s.get('tone'), show=[make(s.get('image'), s.get('mark'))] + ([make(s['after'])] if s.get('after') else []), motion=[make(p) for p in s.get('motion', [])]))
+        make = lambda p, mark=None, i=i, s=s: screen(wall, data.get('app') or 'A', p, mark, i, total, s['title'], s.get('say', ''), s.get('code'))
+        L.append(dict(title=s['title'], say=s.get('say') or s['title'], voice=s.get('voice'), tone=s.get('tone'), show=[make(s.get('image'), s.get('mark'))] + ([make(s['after'])] if s.get('after') else []), motion=[(make, p) for p in s.get('motion', [])]))
     if data.get('closing'):
         L.append(dict(title=t['end'], say=data.get('closing_say') or ' '.join(data['closing']), voice=data.get('closing_voice'), show=[card(t['kind'], t['end'], data['closing'], False)]))
     who, cache = None, os.path.join(out, 'voice_cache')
@@ -239,9 +239,15 @@ def build(data, out, lang='en', wallpaper=None, audio=None, speaker=None, count=
             secs = max(spoken + .6, 2.0) if spoken else max(2.4, len(x['say'].split()) / 2.4 + .8)      # time to read, or the length of the voice
             count = max(round(secs * FPS), len(moving) + 2 * FPS if moving else 0)
             after = min(round(1.4 * FPS), count // 2) if len(x['show']) > 1 else 0
+            last = None, b''
             first = FPS if moving else count - after                          # the click, then the movement, then the result
             for im, k in [(x['show'][0], first)] + [(m, 1) for m in moving] + [(x['show'][-1], count - first - len(moving))]:
-                b = im.tobytes()
+                if isinstance(im, tuple):                                      # movement is drawn one picture at a time, to spare memory
+                    if im[1] != last[0]:
+                        last = im[1], im[0](im[1]).tobytes()
+                    b = last[1]
+                else:
+                    b = im.tobytes()
                 for _ in range(k):
                     p.stdin.write(b)
             secs = count / FPS

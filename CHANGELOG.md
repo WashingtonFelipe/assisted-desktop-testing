@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0 - 2026-12-17
+- `result`: what passed, what failed, why and the next action, for the agent to continue from.
+- `retest`: the same steps again after a fix, compared with the round before. The documents show the table of the rounds.
+- `motion` in the scenes of the training video.
+
 ## 1.3.1 - 2026-12-17
 - `adt.py` finds its own modules under `python -I`, and `doctor` says when that option hides installed packages.
 - The plan asks for the values people type by mistake, such as a negative price.

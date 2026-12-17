@@ -8,6 +8,8 @@
     python adt.py start   --api http://localhost:5000 --session DIR                                  a back end alone
     python adt.py step    --session DIR --file steps.json     (or the JSON inline)
     python adt.py stop    --session DIR
+    python adt.py result  --session DIR                         what passed, what failed and what to do next
+    python adt.py retest  --from DIR --session NEW [--exe APP.exe] [--steps steps.json] [--mirror]      the same test again, compared with the round before
     python adt.py suggest --project PROJECT                     what would make it easier to test; changes nothing
     python adt.py allow   --project PROJECT --rule "what the user authorized" --words "what the user wrote" [--revoke]
     python adt.py learn   --project PROJECT --title T --symptom S --cause C --fix F [--scope project|tool] [--replace]
@@ -208,6 +210,37 @@ def cmd_stop(a):
     out(r, 0 if r.get('ok') else 1)
 
 
+def cmd_result(a):
+    import adt_result
+    out(adt_result.result(a.session))
+
+
+def cmd_retest(a):
+    """after a fix: the same steps in a new session, then the comparison. The old session stays as evidence"""
+    import adt_result
+    old, new = os.path.abspath(a.old), os.path.abspath(a.session)
+    c = adt_result.config(old)
+    steps = read_json(a.steps) if a.steps else adt_result.steps_of(old)
+    if not steps:
+        out({'ok': False, 'error': 'the session has no steps to repeat: ' + old}, 1)
+    if not a.steps and any(x.get('secret') or x.get('value') == '***' for x in steps):
+        out({'ok': False, 'error': 'a secret value was not recorded, so it cannot be repeated', 'hint': 'give the steps again with --steps steps.json'}, 1)
+    where = ['--url', c['url'], '--size', c['size']] if c.get('url') else ['--api', c['api']] if c.get('api') else ['--exe', a.exe or c['exe'], '--cwd', c['cwd'], '--backend', c['backend']] + (['--args=' + c['args']] if c.get('args') else [])
+    run = lambda *x: json.loads(subprocess.run([sys.executable, os.path.abspath(__file__), *x], stdout=subprocess.PIPE).stdout.decode('utf-8'))
+    r = run('start', *where, '--session', new, *(['--aside'] if c.get('aside') else []), *(['--visible'] if not c.get('desktop') and not c.get('aside') and not c.get('url') and not c.get('api') else []), *(['--mirror'] if a.mirror else []))
+    if not r.get('ok'):
+        out(r, 1)
+    path = os.path.join(new, 'config.json')
+    write_json(path, {**read_json(path), 'retest_of': old})
+    try:
+        sent = send(new, steps, a.timeout)
+    finally:
+        send(new, [{'action': '_stop'}], 40)
+    if 'results' not in sent:
+        out(sent, 1)
+    out(adt_result.result(new))
+
+
 def cmd_finish(a):
     """manual + presentation + film + history entry, so no test ends undocumented"""
     import adt_report
@@ -262,6 +295,9 @@ def main():
     x.add_argument('--backend', choices=['auto', 'win32', 'uia'], default='auto'); x.add_argument('--timeout', type=int, default=70)
     x.add_argument('--visible', action='store_true', help='run on the normal desktop'); x.add_argument('--aside', action='store_true', help='normal desktop, beyond the edge of the monitors'); x.add_argument('--mirror', action='store_true', help='live view-only window')
     x = cmd('step', cmd_step, 'session'); x.add_argument('json', nargs='?'); x.add_argument('--file'); x.add_argument('--timeout', type=int, default=180)
+    cmd('result', cmd_result, 'session')
+    x = cmd('retest', cmd_retest, 'session'); x.add_argument('--from', dest='old', required=True, help='the session to repeat'); x.add_argument('--exe', help='when the new build is in another place')
+    x.add_argument('--steps', help='other steps than the recorded ones'); x.add_argument('--mirror', action='store_true'); x.add_argument('--timeout', type=int, default=300)
     cmd('stop', cmd_stop, 'session').add_argument('--timeout', type=int, default=40)
     x = cmd('finish', cmd_finish, 'project', 'session', 'notes'); x.add_argument('--lang', default='en'); x.add_argument('--out', help='folder for the documents')
     x.add_argument('--no-film', action='store_true')

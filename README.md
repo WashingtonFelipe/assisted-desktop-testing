@@ -4,7 +4,7 @@ An agent skill that runs an application and tests it live from one sentence, pro
 
 Checked with Delphi 2010 (VCL), Lazarus 4.8 (LCL), C# Windows Forms, WPF and Avalonia, a web page and an HTTP back end. Qt, Electron, MFC, Java and VB6 use the same Windows interfaces and were not checked one by one.
 
-Author: Washington Felipe Espírito Santo, OraSystems. Version 1.3.1. License: [MIT](LICENSE).
+Author: Washington Felipe Espírito Santo, OraSystems. Version 1.4.0. License: [MIT](LICENSE).
 
 ![Live test of a desktop app: the steps at the left, the app at the right](examples/desktop-delphi/live-test.gif)
 
@@ -66,6 +66,17 @@ See [how each suggestion looks in code](examples/improvements/README.md).
 
 To try it without a project of your own, compile `assets/sample-app/SampleOrders.cs` (C#) or `assets/sample-lazarus/products.lpi` (Lazarus), or run `python assets/sample-web/app.py`. Each has one bug on purpose.
 
+## It continues until it passes
+
+Every round returns what passed and what failed, with the expected value, the value found and the picture. The agent starts the next round from that answer:
+
+1. `adt.py result` returns the round and the next action.
+2. The agent finds the cause. It changes the source only if you allowed it: "test and fix until it works" is a yes, "test" is not.
+3. `adt.py retest` repeats the same steps on the new build and compares: fixed, broken, still failing.
+4. It stops when everything passed, or when the same check failed in three rounds. Then it shows what was tried.
+
+The manual and the presentation include the table of the rounds. Details in [rounds.md](references/rounds.md).
+
 ## Another technology? Just ask
 
 "Test this app made with X" is enough. The skill tries it first, proves it on a small screen and records what was different. If something is missing, it shows what it would change in itself and waits for your yes. See [new-technology.md](references/new-technology.md).
@@ -82,7 +93,7 @@ Skill que executa o sistema e testa ao vivo a partir de uma frase, prova o resul
 
 Conferida com Delphi 2010 (VCL), Lazarus 4.8 (LCL), C# Windows Forms, WPF e Avalonia, uma página web e um backend HTTP. Qt, Electron, MFC, Java e VB6 usam as mesmas interfaces do Windows e não foram conferidos um a um.
 
-Autor: Washington Felipe Espírito Santo, OraSystems. Versão 1.3.1. Licença: [MIT](LICENSE). Veja os [exemplos](examples/README.md).
+Autor: Washington Felipe Espírito Santo, OraSystems. Versão 1.4.0. Licença: [MIT](LICENSE). Veja os [exemplos](examples/README.md).
 
 **Precisa de:** Windows 10 ou 11 e Python 3.9 ou mais novo. Os pacotes são instalados com `python scripts/adt.py doctor --install`. Para páginas web, acrescente `--web`. Edge ou Chrome geram o PDF, e o ffmpeg gera o MP4 e o vídeo de treinamento.
 
@@ -104,6 +115,8 @@ Ela pode parar uma vez para perguntar se pode instalar os pacotes do Python: res
 **Vídeo de treinamento:** o padrão é só legendado. Se quiser narração, a própria skill narra com uma voz do Windows, sem internet e sem conta, com uma voz natural pela sua conta da ElevenLabs, ou com a sua gravação.
 
 **Autorização:** ela pergunta antes de criar ou alterar qualquer coisa no projeto. Depois do teste, pode sugerir o que deixaria o projeto mais fácil de testar, e espera a sua resposta. Veja [como cada sugestão fica no código](examples/improvements/README.md).
+
+**Continua até dar certo:** cada rodada devolve o que passou e o que falhou, com o esperado, o encontrado e o print. A IA parte dessa resposta: acha a causa, corrige se você autorizou, testa de novo os mesmos passos e compara com a rodada anterior (o que foi corrigido, o que quebrou, o que continua falhando). "Teste e corrija até funcionar" autoriza a correção. "Teste" não autoriza: ela devolve a causa e a proposta, e espera. Para quando tudo passa ou quando a mesma conferência falha em três rodadas. Detalhes em [rounds.md](references/rounds.md).
 
 **Outra tecnologia? É só pedir:** "Teste este sistema feito em X". A skill tenta primeiro, prova em uma tela pequena e anota o que foi diferente. Se faltar algo, mostra o que mudaria nela mesma e espera o seu sim. Passo a passo em [new-technology.md](references/new-technology.md).
 

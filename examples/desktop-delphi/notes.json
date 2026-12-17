@@ -1,9 +1,15 @@
 {
  "title": "Teste automatizado com a skill",
  "app": "Delphi 2010",
+ "tone": "friendly, confident",
  "goal": "Do pedido até o manual pronto, em um sistema desktop feito em Delphi 2010. Este vídeo foi feito com a própria skill.",
  "say": "Neste vídeo, a skill executa e testa, sozinha, um sistema desktop feito em Delphi 2010. E o próprio vídeo também foi feito por ela.",
  "opening": [
+  {
+   "title": "Instalar é só pedir",
+   "code": "Você, na IA que já usa:\n\n> Instale a skill de\n  github.com/WashingtonFelipe/assisted-desktop-testing\n> Depois execute o sistema e teste o processo de pedido.",
+   "say": "Para instalar, é só pedir para a inteligência artificial que você já usa. Cole o endereço e diga o que quer testar."
+  },
   {
    "title": "Peça o teste com as suas palavras",
    "code": "Você:\n\n> Execute o sistema e teste o cadastro de pessoas.\n> Depois gere o manual e o vídeo de treinamento.",
@@ -28,6 +34,7 @@
  "ending": [
   {
    "title": "Todas as conferências aprovadas",
+   "tone": "enthusiastic",
    "code": "> check\n\nOK  Senha errada: o acesso é negado\nOK  Painel inicial aberto\nOK  Painel antes: 10 pessoas\nOK  Nome em branco: a gravação é recusada\nOK  Pessoa gravada no arquivo do sistema\nOK  Nome continua na tela depois de salvar\nOK  Painel depois: 11 pessoas\nOK  Gráfico de pessoas por UF: 11",
    "say": "No fim, oito conferências, todas aprovadas, na tela e no arquivo gravado."
   },
@@ -43,13 +50,29 @@
   },
   {
    "title": "Quer narrado? A própria skill narra",
-   "code": "> python adt.py training ... --voice auto\n\n  voz do Windows, sem internet e sem conta\n\n> python adt.py training ... --audio minhas_vozes\n\n  a sua voz, um arquivo por cena",
-   "say": "Se quiser narração, é só pedir. A skill usa uma voz do Windows, ou a sua gravação."
+   "code": "> python adt.py training ... --voice auto\n\n  voz do Windows, sem internet e sem conta\n\n> python adt.py training ... --audio minhas_vozes\n\n  a sua voz, um arquivo por cena\n\n> python adt.py training ... --voice elevenlabs:VOZ\n\n  voz natural, pela sua conta",
+   "say": "Se quiser narração, é só pedir. A skill usa uma voz do Windows, uma voz natural pela sua conta da ElevenLabs, ou a sua gravação."
   },
   {
    "title": "Guarda o que aprendeu e sugere melhorias",
    "code": "> python adt.py learn --project PROJETO\n      --title \"OK do aviso é desenhado no painel\"\n      --fix \"Usar click_xy no botão\"\n\n> python adt.py suggest --project PROJETO\n\n  sugestões com a prova de cada uma",
    "say": "Ela anota o que aprendeu e sugere o que melhoraria os testes do projeto. Mas só cria ou altera algo se você autorizar."
+  },
+  {
+   "title": "A sugestão, mostrada no código",
+   "code": "Sugestão: um número fixo para cada campo\nProva: 17 passos acharam o campo pela posição\n\n// Delphi e Lazarus\nIdDeTeste(EdNome, 101);\nIdDeTeste(EdEmail, 102);\n\npasso antes    {\"class\": \"TEdit\", \"index\": 1}\npasso depois   {\"id\": \"102\"}",
+   "say": "Ela mostra como a sugestão ficaria no código. Aqui, cada campo ganha um número fixo, e o teste não quebra se a tela mudar."
+  },
+  {
+   "title": "Outra sugestão: a regra com teste próprio",
+   "code": "// C#: a regra saiu de dentro do botão\nreturn string.IsNullOrWhiteSpace(nome)\n    ? \"Informe o nome do cliente.\" : null;\n\nOK    nome vazio\nOK    nome com espacos\nOK    nome preenchido",
+   "say": "Em C#, a regra sai de dentro do botão e ganha um teste próprio, que roda sem abrir a tela.",
+   "voice": "Em cê xárp, a regra sai de dentro do botão e ganha um teste próprio, que roda sem abrir a tela."
+  },
+  {
+   "title": "Outra tecnologia? É só pedir",
+   "code": "Você:\n\n> Teste este sistema feito em X.\n\nA skill:\n\n1. Abre o programa e vê o que consegue ler\n2. Prova em uma tela pequena\n3. Se faltar algo, mostra o que mudaria nela\n4. Altera só com o seu sim",
+   "say": "E se o seu sistema for feito em outra tecnologia? É só pedir. Ela tenta, prova em uma tela pequena e, se faltar algo, mostra o que mudaria nela mesma."
   }
  ],
  "closing": [

@@ -1,0 +1,18 @@
+[
+{"action": "click", "target": {"text": "Save"}, "note": "Save without a name"},
+{"action": "check", "target": {"text": "Fill in the name."}, "note": "The app refuses an empty name"},
+{"action": "click", "target": {"text": "OK"}, "note": "Close the warning"},
+{"action": "set_text", "target": {"class": "Edit", "index": 0}, "value": "Coffee Example", "note": "Type the name"},
+{"action": "select", "target": {"class": "LCLComboBox"}, "value": "Box", "note": "Choose Box"},
+{"action": "set_text", "target": {"class": "Edit", "index": 1}, "value": "12.50", "note": "Type the price"},
+{"action": "click", "target": {"text": "Save"}, "note": "Click Save"},
+{"action": "check", "file": "products.csv", "text": "Coffee Example;Box;12.50;Yes", "note": "The product is in the file"},
+{"action": "check", "target": {"class": "msctls_statusbar32"}, "text": "1 products", "note": "The status bar counts it"},
+{"action": "menu", "path": ["Help", "About"], "note": "Open About"},
+{"action": "click", "target": {"text": "OK"}, "note": "Close About"},
+{"action": "click", "target": {"text": "New"}, "note": "Click New"},
+{"action": "set_text", "target": {"class": "Edit", "index": 0}, "value": "Tea Example", "note": "Another product"},
+{"action": "set_text", "target": {"class": "Edit", "index": 1}, "value": "-5", "note": "Type a negative price"},
+{"action": "click", "target": {"text": "Save"}, "note": "Click Save"},
+{"action": "check", "window": "re:^Products$", "wait": 1, "note": "A negative price is refused: this one finds the bug"}
+]

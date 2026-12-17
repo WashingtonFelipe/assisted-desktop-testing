@@ -6,8 +6,9 @@
 
 1. Choose the two or three with the best benefit for this project. Do not paste the whole list.
 2. For each one say what you saw, what improves, and exactly what would be created or changed, with paths.
-3. Say which one you would do first, and why.
-4. End with one question and stop.
+3. Show the code, before and after, in the style of the project. Short: only the lines that matter.
+4. Say which one you would do first, and why.
+5. End with one question and stop.
 
 Add your own suggestions from what you read in the project, with the same three parts. Without evidence it is an opinion: leave it out.
 
@@ -26,5 +27,17 @@ Add your own suggestions from what you read in the project, with the same three 
 - **Web page:** `data-testid` on the main controls, labels linked to their fields.
 - **Back end:** the same refusals as the screen, an address that says the version and the environment, a way to create and remove a test record.
 - **All:** one automatic test for each bug already fixed, and the approved steps kept as a regression test.
+
+## In code
+
+| Suggestion | What it looks like |
+|---|---|
+| Delphi, Lazarus: fixed number for a field | `SetWindowLong(EdName.Handle, GWL_ID, 101);` and the step uses `{"id": "101"}` |
+| Delphi: total that can be read | `PnlList.Caption := Format('People: %d', [Count]);`, in a panel that does not draw its caption |
+| C#: rule outside the click | `CustomerRules.Validate(name)`, with a test that needs no screen |
+| Web page: name for a control | `<button data-testid="save">` |
+| Back end: same refusal as the screen | answer 400 when the quantity is not greater than zero |
+
+The author keeps the full examples, before and after, in `examples/improvements` of the repository. They show the form. Write yours with the names and the style of the project.
 
 Start small. One test that runs every day is worth more than a framework nobody uses.

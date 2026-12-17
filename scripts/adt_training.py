@@ -33,12 +33,12 @@ def from_session(session, notes, lang):
         s = r['step']
         if not r['ok'] or s.get('training') is False or not r.get('shot'):      # a training shows how to do it, not what went wrong
             continue
-        scenes.append({'image': path(r.get('before') or r['shot']), 'after': path(r['shot']) if r.get('before') else None, 'motion': [path(p) for p, _ in F.motion(r, FPS)], 'title': F.name(s, t), 'say': s.get('say', ''), 'voice': s.get('voice')})
+        scenes.append({'image': path(r.get('before') or r['shot']), 'after': path(r['shot']) if r.get('before') else None, 'motion': [path(p) for p, _ in F.motion(r, FPS)], 'title': F.name(s, t), 'say': s.get('say', ''), 'voice': s.get('voice'), 'tone': s.get('tone')})
     folder = os.path.dirname(os.path.abspath(notes)) if notes else ''
     extra = lambda k: [{**s, **{f: os.path.join(folder, s[f]) for f in ('image', 'after') if s.get(f)}} for s in N.get(k, [])]
     closing = N.get('closing') or N.get('summary') or []
     return {'title': N.get('title') or os.path.basename(session), 'goal': N.get('goal', ''), 'app': N.get('app', ''), 'closing': [closing] if isinstance(closing, str) else closing,
-            'say': N.get('say'), 'closing_say': N.get('closing_say'), 'scenes': extra('opening') + scenes + extra('ending')}
+            'say': N.get('say'), 'tone': N.get('tone'), 'closing_say': N.get('closing_say'), 'scenes': extra('opening') + scenes + extra('ending')}
 
 
 def wrap(d, text, font, width):
@@ -210,12 +210,14 @@ def build(data, out, lang='en', wallpaper=None, audio=None, speaker=None, count=
     L = [dict(title=data['title'], say=data.get('say') or data['goal'], show=[card(t['kind'] + (' · ' + data['app'] if data.get('app') else ''), data['title'], [data['goal']])])]
     for i, s in enumerate(data['scenes'], 1):
         make = lambda p, mark=None: screen(wall, data.get('app') or 'A', p, mark, i, total, s['title'], s.get('say', ''), s.get('code'))
-        L.append(dict(title=s['title'], say=s.get('say') or s['title'], voice=s.get('voice'), show=[make(s.get('image'), s.get('mark'))] + ([make(s['after'])] if s.get('after') else []), motion=[make(p) for p in s.get('motion', [])]))
+        L.append(dict(title=s['title'], say=s.get('say') or s['title'], voice=s.get('voice'), tone=s.get('tone'), show=[make(s.get('image'), s.get('mark'))] + ([make(s['after'])] if s.get('after') else []), motion=[make(p) for p in s.get('motion', [])]))
     if data.get('closing'):
         L.append(dict(title=t['end'], say=data.get('closing_say') or ' '.join(data['closing']), show=[card(t['kind'], t['end'], data['closing'], False)]))
     who, cache = None, os.path.join(out, 'voice_cache')
     texts = [x.get('voice') or x['say'] for x in L]
     service = bool(speaker) and speaker.startswith('elevenlabs:')
+    if service and not eleven(speaker)[1].endswith('_v2'):                  # these models follow a tone written in brackets; the caption does not show it
+        texts = ['[%s] %s' % (tone, x) if tone else x for x, tone in zip(texts, [y.get('tone') or data.get('tone') for y in L])]
     if count:
         new = [x for x in texts if not (service and os.path.exists(cached(x, cache, speaker)))]
         return {'ok': True, 'scenes': len(texts), 'characters': sum(map(len, texts)), 'to_send': sum(map(len, new)) if service else 0}

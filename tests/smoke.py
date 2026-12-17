@@ -1,5 +1,5 @@
-"""Drives the two sample apps from end to end. Each has one bug on purpose, and the test passes only if the skill finds it."""
-import glob, json, os, subprocess, sys, tempfile, time, urllib.request
+"""Drives the sample apps from end to end. Each has one bug on purpose, and the test passes only if the skill finds it."""
+import glob, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TMP = tempfile.mkdtemp(prefix='adt_smoke_')
@@ -34,6 +34,14 @@ def main():
     subprocess.run([csc, '/nologo', '/target:winexe', '/out:' + exe, os.path.join(ROOT, 'assets', 'sample-app', 'SampleOrders.cs')], check=True)
     with open(os.path.join(ROOT, 'examples', 'csharp', 'steps.json'), encoding='utf-8') as f:
         run('desktop', ['--exe', exe], json.load(f), ['15% off: this one finds the bug'])
+    lazbuild = shutil.which('lazbuild') or r'C:\lazarus\lazbuild.exe'
+    if os.path.isfile(lazbuild):
+        src = shutil.copytree(os.path.join(ROOT, 'assets', 'sample-lazarus'), os.path.join(TMP, 'lazarus'))
+        subprocess.run([lazbuild, '--pcp=' + os.path.join(TMP, 'pcp'), os.path.join(src, 'products.lpi')], check=True, stdout=subprocess.DEVNULL)
+        with open(os.path.join(ROOT, 'examples', 'lazarus', 'steps.json'), encoding='utf-8') as f:
+            run('lazarus', ['--exe', os.path.join(src, 'bin', 'products.exe')], json.load(f), ['A negative price is refused: this one finds the bug'])
+    else:
+        print('lazarus skipped: lazbuild not found')
     with open(os.path.join(ROOT, 'examples', 'web-and-api', 'steps.json'), encoding='utf-8') as f:
         api = [s for s in json.load(f) if s['action'] == 'check' and 'json' in s.get('http', {})]
     server = subprocess.Popen([sys.executable, os.path.join(ROOT, 'assets', 'sample-web', 'app.py')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

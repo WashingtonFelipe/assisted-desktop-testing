@@ -167,7 +167,7 @@ def build(session, notes, lang='en', out=None, profile=None, film=True, wallpape
 
     def section(key, v, head_=None):
         items = as_items(v)
-        for part in share(items, 2 if any(x.get('image') for x in items) else 4 if any(x.get('title') for x in items) else 8):
+        for part in share(items, 2 if any(x.get('image') or str(x.get('code') or '').count('\n') > 6 for x in items) else 4 if any(x.get('title') for x in items) else 8):
             slide(t['deck'], head_ or t[key], cards(part) if any(x.get('title') for x in part) else '<ul class="card">%s</ul>' % ''.join('<li>%s</li>' % esc(x['text']) for x in part))
     if gif:
         slide(app, t['film'], '<div class="shot">%s</div>' % gif)

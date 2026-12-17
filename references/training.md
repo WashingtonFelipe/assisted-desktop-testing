@@ -27,6 +27,7 @@ With ElevenLabs:
 - Run first with `--count`: it tells how many characters will be sent (`to_send`). Show the number and wait for a yes.
 - Each sentence is kept in `voice_cache` inside the output folder. Running again sends only what changed.
 - The model comes after a second colon: `elevenlabs:VOICE_ID:MODEL`.
+- The expressive models (not `eleven_multilingual_v2`) follow a tone. Put `"tone": "friendly, confident"` in the notes, and another one in a scene or step that asks for it, such as `"serious"` for an error. It never appears in the captions.
 
 ## Write the scenes
 

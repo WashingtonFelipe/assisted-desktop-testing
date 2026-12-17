@@ -4,7 +4,7 @@
 |---|---|---|
 | `the app opened no window` | Wrong working folder, missing DLL, or the app found another copy of itself running | Use `--cwd`, look at `driver.log`, start the app by hand once |
 | `control ... not found` | A message is in front, the label is not a real control, or the screen has not opened | Open the `problem` picture, run `windows` and `tree` |
-| `near` finds nothing | Labels are drawn (Delphi `TLabel`, VB6) | Use `class` and `index` |
+| `near` finds nothing | Labels are drawn (Delphi and Lazarus `TLabel`, VB6) | Use `class` and `index` |
 | `nothing changed on the screen` | The button is drawn inside a bigger control | See the red frame and use `click_xy` on the button |
 | `tree` shows one window only | The toolkit draws everything | `"backend": "uia"`; if it is still empty, `click_xy` |
 | Text is on the screen but is not saved | The app only reacts to real typing | Click the field, use `type`, then `key` TAB |
@@ -21,6 +21,6 @@
 ## Limits
 
 - Runs on Windows only. A desktop app must be able to run in the same user session.
-- Checked with Delphi VCL, Windows Forms, WPF, Avalonia, a web page and an HTTP back end. Other toolkits use the same Windows interfaces, but confirm on the first screen.
+- Checked with Delphi VCL, Lazarus LCL, Windows Forms, WPF, Avalonia, a web page and an HTTP back end. Other toolkits use the same Windows interfaces, but confirm on the first screen. See [new-technology.md](new-technology.md).
 - Games and other exclusive full-screen programs are not supported.
 - Printing, file dialogs and drivers depend on the machine. Test them, and report what could not be covered.

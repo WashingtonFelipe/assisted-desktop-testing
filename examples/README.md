@@ -15,9 +15,13 @@ Everything here was made by the skill. People, values and passwords are sample d
 
 The documents are in Portuguese. The skill writes them in the language you ask for. The app itself is not part of this repository, so these steps are for reading.
 
-## [csharp](csharp/steps.json) and [web-and-api](web-and-api/steps.json): run them yourself
+## [improvements](improvements/README.md): suggestions shown in code
 
-`python tests/smoke.py`, in the root of the repository, compiles the C# sample, starts the sample back end and runs the steps. Each app has one bug on purpose: the desktop app ignores discounts above 10%, and the back end accepts an order with quantity zero.
+Before and after, in Delphi, Lazarus, C# and a back end.
+
+## [csharp](csharp/steps.json), [lazarus](lazarus/steps.json) and [web-and-api](web-and-api/steps.json): run them yourself
+
+`python tests/smoke.py`, in the root of the repository, compiles the C# sample (and the Lazarus one, if Lazarus is installed), starts the sample back end and runs the steps. Each app has one bug on purpose: the desktop app ignores discounts above 10%, the Lazarus app accepts a negative price, and the back end accepts an order with quantity zero.
 
 ## Português
 

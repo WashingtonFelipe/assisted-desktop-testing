@@ -1,12 +1,12 @@
 ---
 name: assisted-desktop-testing
-description: Runs and tests an app live from one sentence, such as "run the system and test the order process". Drives Windows desktop apps (Delphi/VCL, C# Windows Forms, WPF, Avalonia, MFC, Qt, Electron, Java, VB6), web pages in a browser and back ends or APIs, proves the result, then writes a manual, a presentation, a film and a training video with captions or narrated. Use whenever the user wants to open, run, click through, test, validate, reproduce a bug in, take screenshots of or document an app, an .exe, a screen, a site or an endpoint, or asks how to make a project easier to test. Reads how the project is built, follows its conventions, remembers what it learned and asks before creating anything. Em portugues - executar e testar sistema, teste automatizado desktop, web, front e backend, manual e video de treinamento. Not for writing unit tests only.
+description: Runs and tests an app live from one sentence, such as "run the system and test the order process". Drives Windows desktop apps (Delphi, Lazarus, C# Windows Forms, WPF, Avalonia, MFC, Qt, Electron, Java, VB6), web pages in a browser and back ends or APIs, proves the result, then writes a manual, a presentation, a film and a training video with captions or narrated. Use whenever the user wants to open, run, click through, test, validate, reproduce a bug in, take screenshots of or document an app, an .exe, a screen, a site or an endpoint, or asks how to make a project easier to test. Reads how the project is built, follows its conventions, remembers what it learned and asks before creating anything. Em portugues - executar e testar sistema, teste automatizado desktop, web, front e backend, manual e video de treinamento. Not for writing unit tests only.
 license: MIT
 compatibility: Windows 10 or 11, Python 3.9+, pywin32, Pillow and pywinauto (installed by "adt.py doctor --install"). Optional - playwright for web pages, Edge or Chrome for PDF, ffmpeg for MP4 and for the training video.
 metadata:
   author: "Washington Felipe Espírito Santo"
   company: "OraSystems"
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Assisted desktop testing
@@ -58,7 +58,7 @@ Follow the order. Each stage feeds the next one.
 10. **Document.** Write `notes.json` and run `adt.py finish --project PROJECT --session DIR --notes notes.json --lang pt-BR`. It creates the manual and the presentation (HTML and PDF), the film (GIF and MP4) and the entry in the history. See [references/documentation.md](references/documentation.md).
 11. **Training video**, when the user wants to teach the process. `adt.py training --session DIR --notes notes.json --lang pt-BR --out FOLDER`. The default has captions only. Add `--voice auto` to have it narrated by a voice of Windows, offline, or `--voice elevenlabs:VOICE_ID` for a natural voice with the account of the user. See [references/training.md](references/training.md).
 12. **Learn.** Record each thing that surprised you with `adt.py learn`. See [references/learning.md](references/learning.md).
-13. **Suggest.** `adt.py suggest --project PROJECT` lists what would make this project easier to test, with the evidence. Show the two or three that matter most and stop. See [references/improving.md](references/improving.md).
+13. **Suggest.** `adt.py suggest --project PROJECT` lists what would make this project easier to test, with the evidence. Show the two or three that matter most, with the code before and after, and stop. See [references/improving.md](references/improving.md).
 14. **Report.** What was tested, the result, what was found, what was not tested, and where the documents are.
 
 Close the app with `adt.py stop --session DIR` even when the test fails.
@@ -97,7 +97,9 @@ The app is real, and so are its effects.
 
 Read `error`, open the `problem` picture and run `tree`. The usual causes are a message box in front, a label that is not a real control, and a button drawn inside a larger panel. A click that returns `warning: nothing changed on the screen` probably missed. Full list: [references/troubleshooting.md](references/troubleshooting.md).
 
-To try the skill without a real project, compile `assets/sample-app/SampleOrders.cs` (desktop) or run `assets/sample-web/app.py` (page and back end). Each has one bug on purpose.
+**Another technology?** Try it first: most need nothing new. If something is missing, or the user asks to extend the skill, follow [references/new-technology.md](references/new-technology.md).
+
+To try the skill without a real project, compile `assets/sample-app/SampleOrders.cs` (C#) or `assets/sample-lazarus/products.lpi` (Lazarus), or run `assets/sample-web/app.py` (page and back end). Each has one bug on purpose.
 
 ---
 
@@ -121,6 +123,8 @@ To try the skill without a real project, compile `assets/sample-app/SampleOrders
 6. `training` cria o vídeo de treinamento. O padrão é só legendado. Com `--voice auto`, a própria skill narra com uma voz do Windows, sem internet. Com `--voice elevenlabs:VOICE_ID`, usa uma voz natural pela sua conta da ElevenLabs. Com `--audio PASTA`, usa a sua voz.
 7. `learn` grava o aprendizado para o próximo teste.
 8. `suggest` mostra o que melhoraria os testes do projeto, com a prova de cada sugestão. Não altera nada.
+
+**Outra tecnologia:** é só pedir. "Teste este sistema feito em X." Ela tenta primeiro, prova em uma tela pequena e, se faltar algo, mostra o que mudaria nela mesma e espera o seu sim.
 
 **Cuidados:** nunca testar em produção sem autorização, confirmar antes de excluir, enviar ou pagar, usar dados de teste e tirar dados de terceiros dos prints.
 

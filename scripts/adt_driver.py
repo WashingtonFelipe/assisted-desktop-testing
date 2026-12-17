@@ -240,7 +240,8 @@ def controls(top, backend=None):
     if backend == 'uia':
         return uia_controls(top)
     r = win32_controls(top)
-    if backend == 'win32' or any(c.name and not HOSTS.search(c.cls) for c in r):
+    task_dialog = any(c.cls == 'DirectUIHWND' for c in r) and not any(EDITS.search(c.cls) for c in r)      # only its buttons are native: the message is drawn
+    if backend == 'win32' or (not task_dialog and any(c.name and not HOSTS.search(c.cls) for c in r)):
         return r
     return uia_controls(top) or r                    # WPF, Qt, Electron... draw everything inside one native window
 

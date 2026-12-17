@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 - 2026-12-17
+- Lazarus checked, with a sample app and its steps.
+- The text of modern Windows warnings (task dialogs) is read without changing the step.
+- `tone` for the natural voice, for the whole video or for one scene.
+- Presentation: code no longer runs past the end of a slide.
+- How to use the skill with another technology, and suggestions shown in code.
+
 ## 1.2.0 - 2026-12-17
 - Natural voice of ElevenLabs in the training video, with the key only in `ELEVEN_KEY`, a character count and no second charge for the same sentence.
 - Examples, smoke test and MIT license.

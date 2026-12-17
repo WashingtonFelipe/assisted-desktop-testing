@@ -24,7 +24,7 @@ A step is a JSON object. Send a list with `adt.py step --session DIR --file step
 
 `window` chooses the window by title or class. Without it, the step uses the front window that is enabled, which is normally the open dialog.
 
-In Delphi, VB6 and other toolkits a label may not be a real control. Then `near` finds nothing: use `class` and `index`.
+In Delphi, Lazarus, VB6 and other toolkits a label may not be a real control. Then `near` finds nothing: use `class` and `index`.
 
 ## Actions
 
@@ -77,4 +77,4 @@ For a database, run a read-only query with the project's own tool and write the 
 
 ## Which backend
 
-`auto` uses window messages when the app has native controls (VCL, Windows Forms, MFC, VB6) and UI Automation when one window draws everything (WPF, Qt, Electron, JavaFX). Use `"backend": "uia"` in a step when `tree` shows too little.
+`auto` uses window messages when the app has native controls (VCL, LCL, Windows Forms, MFC, VB6) and UI Automation when one window draws everything (WPF, Qt, Electron, JavaFX). Use `"backend": "uia"` in a step when `tree` shows too little.

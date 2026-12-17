@@ -41,7 +41,17 @@ Follow the order. Each stage feeds the next one.
 1. **Prepare.** `adt.py doctor`, with `--web` for a web page. If packages are missing, say which ones and ask before `--install`. Run the scripts with plain `python`: `-I` hides packages installed for the user.
 2. **Know the project.** `adt.py scan PROJECT`. It reports what the project has (desktop, web page, back end), languages, architecture, encoding, build commands, tests and the instruction files to read first. Read those files, then open one or two screens close to the subject. See [references/discovery.md](references/discovery.md).
 3. **Remember.** `adt.py recall --project PROJECT --about "words of the task"`.
-4. **Plan.** A short list: the normal path, what must be refused (empty field, wrong password, zero), and where the result can be proved.
+4. **Plan.** A short list: the normal path, what must be refused, and where the result can be proved. For each field of the process, try the values that people type by mistake:
+
+   | Field | Try |
+   |---|---|
+   | Required text | empty, only spaces |
+   | Price, quantity, discount | text, zero, **negative**, a comma and a dot as the decimal separator, above the limit |
+   | Date | impossible date, end before start |
+   | Code or name that should be unique | the same one twice |
+   | Sign in | wrong password |
+
+   A wrong value that the app accepts and saves is usually the most useful finding. If the source is there, read the rule of each field: a check that only asks "is it a number?" lets a negative price through. These tries take seconds while the screen is open, so do them now instead of listing them as not tested. When the project does not say if a value should be refused, report it as a question, not as a bug.
 5. **Build** when the source changed, with the command the project itself uses.
 6. **Start** one of the three, in a new folder such as `PROJECT/.assisted-testing/sessions/01`. Add `--mirror` to let the user watch.
 

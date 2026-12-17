@@ -2,6 +2,7 @@
 
 ## 1.3.1 - 2026-12-17
 - `adt.py` finds its own modules under `python -I`, and `doctor` says when that option hides installed packages.
+- The plan asks for the values people type by mistake, such as a negative price.
 - The scan leaves out agent skills installed in the project.
 - `voice` and `closing_voice`: what the narrator says on the first and last screens of the training video.
 

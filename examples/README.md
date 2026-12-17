@@ -9,7 +9,7 @@ Everything here was made by the skill. People, values and passwords are sample d
 | [live-test.gif](desktop-delphi/live-test.gif), [mp4](desktop-delphi/live-test.mp4) | The test running |
 | [manual.pdf](desktop-delphi/manual.pdf) | How to test with the skill, with the result of the test |
 | [presentation.pdf](desktop-delphi/presentation.pdf) | The same subject for a meeting |
-| [training.mp4](desktop-delphi/training.mp4), [srt](desktop-delphi/training.srt) | Training video with captions |
+| [Play the training video](https://cdn.jsdelivr.net/gh/WashingtonFelipe/assisted-desktop-testing@main/examples/desktop-delphi/training.mp4), [file](desktop-delphi/training.mp4), [srt](desktop-delphi/training.srt) | Training video, narrated in Portuguese, with captions |
 | [training_script.md](desktop-delphi/training_script.md) | Script for a narrator |
 | [steps.json](desktop-delphi/steps.json), [notes.json](desktop-delphi/notes.json) | What the agent wrote to get there |
 
@@ -25,4 +25,4 @@ Before and after, in Delphi, Lazarus, C# and a back end.
 
 ## Português
 
-Tudo aqui foi feito pela skill, com dados de exemplo. O manual e a apresentação ensinam a testar com ela. O vídeo de treinamento é legendado, e o roteiro de fala serve para narrar. Para rodar você mesmo, use `python tests/smoke.py`.
+Tudo aqui foi feito pela skill, com dados de exemplo. O manual e a apresentação ensinam a testar com ela. O [vídeo de treinamento](https://cdn.jsdelivr.net/gh/WashingtonFelipe/assisted-desktop-testing@main/examples/desktop-delphi/training.mp4) é narrado e legendado, e o roteiro de fala vai junto. Para rodar você mesmo, use `python tests/smoke.py`.

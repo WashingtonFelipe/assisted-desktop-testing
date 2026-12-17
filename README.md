@@ -8,6 +8,12 @@ Author: Washington Felipe Espírito Santo, OraSystems. Version 1.4.0. License: [
 
 ![Live test of a desktop app: the steps at the left, the app at the right](examples/desktop-delphi/live-test.gif)
 
+## Watch it working
+
+[![Training video: click to play](examples/desktop-delphi/training-poster.jpg)](https://cdn.jsdelivr.net/gh/WashingtonFelipe/assisted-desktop-testing@main/examples/desktop-delphi/training.mp4)
+
+Click the image to play the narrated video (5 min 30 s, in Portuguese): from the request to the finished manual, including a failed test that is fixed and tested again. The skill made this video.
+
 See the [examples](examples/README.md): steps, manual, presentation and training video made by the skill.
 
 [Português](#português)
@@ -94,6 +100,8 @@ Skill que executa o sistema e testa ao vivo a partir de uma frase, prova o resul
 Conferida com Delphi 2010 (VCL), Lazarus 4.8 (LCL), C# Windows Forms, WPF e Avalonia, uma página web e um backend HTTP. Qt, Electron, MFC, Java e VB6 usam as mesmas interfaces do Windows e não foram conferidos um a um.
 
 Autor: Washington Felipe Espírito Santo, OraSystems. Versão 1.4.0. Licença: [MIT](LICENSE). Veja os [exemplos](examples/README.md).
+
+**Vídeo:** [assista ao teste funcionando](https://cdn.jsdelivr.net/gh/WashingtonFelipe/assisted-desktop-testing@main/examples/desktop-delphi/training.mp4) (5 min 30 s, narrado em português).
 
 **Precisa de:** Windows 10 ou 11 e Python 3.9 ou mais novo. Os pacotes são instalados com `python scripts/adt.py doctor --install`. Para páginas web, acrescente `--web`. Edge ou Chrome geram o PDF, e o ffmpeg gera o MP4 e o vídeo de treinamento.
 

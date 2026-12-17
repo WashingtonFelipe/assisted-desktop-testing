@@ -35,7 +35,15 @@ AGENT = ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', '.cursorrules', '.cursor/rules',
 SQL = re.compile(r'\b(select\s+.{1,200}?\s+from|insert\s+into|update\s+\w+\s+set|delete\s+from)\b', re.I | re.S)
 
 
+SKILLS = re.compile(r'(^|/)\.[\w-]+/(config/)?skills/')       # agent skills installed in the project are not its code
+
+
 def listing(root):
+    files, tracked = all_files(root)
+    return [f for f in files if not SKILLS.search(f)], tracked
+
+
+def all_files(root):
     try:
         r = subprocess.run(['git', '-C', root, 'ls-files', '-z'], capture_output=True, timeout=60)
         if r.returncode == 0 and r.stdout:

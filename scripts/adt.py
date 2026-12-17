@@ -19,6 +19,8 @@ Every command prints one JSON object on stdout, so any agent can parse it.
 import argparse, importlib.util, json, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:                           # python -I leaves this folder out
+    sys.path.insert(0, HERE)
 MODULES = {'pywinauto': 'pywinauto', 'win32gui': 'pywin32', 'PIL': 'Pillow'}
 
 
@@ -56,7 +58,7 @@ def cmd_doctor(a):
         missing = [p for m, p in MODULES.items() if not importlib.util.find_spec(m)]
     ok = sys.platform == 'win32' and not missing and sys.version_info >= (3, 9)
     out({'ok': ok, 'platform': sys.platform, 'python': sys.version.split()[0], 'missing': missing,
-         'hint': '' if ok else 'needs Windows and Python 3.9+; run: python adt.py doctor --install'}, 0 if ok else 1)
+         'hint': '' if ok else 'python -I or -s hides packages installed for this user; run without it before installing anything' if missing and sys.flags.no_user_site else 'needs Windows and Python 3.9+; run: python adt.py doctor --install'}, 0 if ok else 1)
 
 
 def cmd_scan(a):

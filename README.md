@@ -4,7 +4,7 @@ An agent skill that runs an application and tests it live from one sentence, pro
 
 Checked with Delphi 2010 (VCL), Lazarus 4.8 (LCL), C# Windows Forms, WPF and Avalonia, a web page and an HTTP back end. Qt, Electron, MFC, Java and VB6 use the same Windows interfaces and were not checked one by one.
 
-Author: Washington Felipe Espírito Santo, OraSystems. Version 1.3.0. License: [MIT](LICENSE).
+Author: Washington Felipe Espírito Santo, OraSystems. Version 1.3.1. License: [MIT](LICENSE).
 
 ![Live test of a desktop app: the steps at the left, the app at the right](examples/desktop-delphi/live-test.gif)
 
@@ -30,7 +30,7 @@ Then use the skill: run the system in C:\MyProject and test the order process.
 Give me the manual and the training video.
 ```
 
-The AI reads `SKILL.md` right after the install, so the first test works without opening it again. From then on one sentence is enough: "Run the system and test the order process".
+The AI reads `SKILL.md` right after the install, so the first test works without opening it again. It may stop once to ask if it can install the Python packages: answer yes, or add "you may install the Python packages it needs" to the request. From then on one sentence is enough: "Run the system and test the order process".
 
 ## Install by hand
 
@@ -82,7 +82,7 @@ Skill que executa o sistema e testa ao vivo a partir de uma frase, prova o resul
 
 Conferida com Delphi 2010 (VCL), Lazarus 4.8 (LCL), C# Windows Forms, WPF e Avalonia, uma página web e um backend HTTP. Qt, Electron, MFC, Java e VB6 usam as mesmas interfaces do Windows e não foram conferidos um a um.
 
-Autor: Washington Felipe Espírito Santo, OraSystems. Versão 1.3.0. Licença: [MIT](LICENSE). Veja os [exemplos](examples/README.md).
+Autor: Washington Felipe Espírito Santo, OraSystems. Versão 1.3.1. Licença: [MIT](LICENSE). Veja os [exemplos](examples/README.md).
 
 **Precisa de:** Windows 10 ou 11 e Python 3.9 ou mais novo. Os pacotes são instalados com `python scripts/adt.py doctor --install`. Para páginas web, acrescente `--web`. Edge ou Chrome geram o PDF, e o ffmpeg gera o MP4 e o vídeo de treinamento.
 
@@ -95,7 +95,7 @@ Depois use a skill: execute o sistema em C:\MeuProjeto e teste o processo de ped
 Quero o manual e o vídeo de treinamento.
 ```
 
-Daí em diante basta uma frase: "Execute o sistema e teste o processo de pedido".
+Ela pode parar uma vez para perguntar se pode instalar os pacotes do Python: responda que sim. Daí em diante basta uma frase: "Execute o sistema e teste o processo de pedido".
 
 **Instalar à mão:** `python install.py` copia a skill para a pasta que cada ferramenta lê (tabela acima). Use `--tool NOME` para uma ferramenta, `--project PASTA` para dividir com a equipe e `--dest PASTA` para qualquer outra. No Grok Build, confirme a pasta com o comando `/skills`, porque não a encontramos na documentação oficial.
 

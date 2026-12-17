@@ -6,7 +6,7 @@ compatibility: Windows 10 or 11, Python 3.9+, pywin32, Pillow and pywinauto (ins
 metadata:
   author: "Washington Felipe Espírito Santo"
   company: "OraSystems"
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Assisted desktop testing
@@ -38,7 +38,7 @@ The request to test covers running the app, creating and changing the test recor
 
 Follow the order. Each stage feeds the next one.
 
-1. **Prepare.** `adt.py doctor`, with `--web` for a web page. If packages are missing, say which ones and ask before `--install`.
+1. **Prepare.** `adt.py doctor`, with `--web` for a web page. If packages are missing, say which ones and ask before `--install`. Run the scripts with plain `python`: `-I` hides packages installed for the user.
 2. **Know the project.** `adt.py scan PROJECT`. It reports what the project has (desktop, web page, back end), languages, architecture, encoding, build commands, tests and the instruction files to read first. Read those files, then open one or two screens close to the subject. See [references/discovery.md](references/discovery.md).
 3. **Remember.** `adt.py recall --project PROJECT --about "words of the task"`.
 4. **Plan.** A short list: the normal path, what must be refused (empty field, wrong password, zero), and where the result can be proved.

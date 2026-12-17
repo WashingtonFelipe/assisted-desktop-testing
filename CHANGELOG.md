@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 - 2026-12-17
+- `adt.py` finds its own modules under `python -I`, and `doctor` says when that option hides installed packages.
+- The scan leaves out agent skills installed in the project.
+- `voice` and `closing_voice`: what the narrator says on the first and last screens of the training video.
+
 ## 1.3.0 - 2026-12-17
 - Lazarus checked, with a sample app and its steps.
 - The text of modern Windows warnings (task dialogs) is read without changing the step.

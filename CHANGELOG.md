@@ -3,6 +3,7 @@
 ## 1.4.0 - 2026-12-17
 - `result`: what passed, what failed, why and the next action, for the agent to continue from.
 - `retest`: the same steps again after a fix, compared with the round before. The documents show the table of the rounds.
+- `"exists": false` in the check of a file. A wrong value that the app saves is a failed check, not a remark under a passed result.
 - `motion` in the scenes of the training video.
 
 ## 1.3.1 - 2026-12-17

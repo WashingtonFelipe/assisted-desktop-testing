@@ -39,8 +39,9 @@ def main():
         src = shutil.copytree(os.path.join(ROOT, 'assets', 'sample-lazarus'), os.path.join(TMP, 'lazarus_src'))
         subprocess.run([lazbuild, '--pcp=' + os.path.join(TMP, 'pcp'), os.path.join(src, 'products.lpi')], check=True, stdout=subprocess.DEVNULL)
         with open(os.path.join(ROOT, 'examples', 'lazarus', 'steps.json'), encoding='utf-8') as f:
-            bug = 'A negative price is refused: this one finds the bug'
-            run('lazarus', ['--exe', os.path.join(src, 'bin', 'products.exe')], json.load(f), [bug])
+            bugs = ['A negative price is refused: this one finds the bug', 'It is not in the file']
+            steps = json.load(f) + [{'action': 'check', 'file': 'products.csv', 'text': 'Tea Example', 'exists': False, 'note': bugs[1]}]
+            run('lazarus', ['--exe', os.path.join(src, 'bin', 'products.exe')], steps, bugs)
         first = adt('result', '--session', os.path.join(TMP, 'lazarus'))
         with open(os.path.join(src, 'umain.pas'), encoding='utf-8') as f:          # the fix, then the second round
             code = f.read()
@@ -51,8 +52,8 @@ def main():
         os.remove(os.path.join(src, 'bin', 'products.csv'))
         second = adt('retest', '--from', os.path.join(TMP, 'lazarus'), '--session', os.path.join(TMP, 'lazarus2'))
         print('rounds', first['verdict'], '->', second.get('verdict'), 'fixed:', second.get('fixed'))
-        if (first['verdict'], second.get('verdict'), second.get('fixed')) != ('failed', 'passed', [bug]):
-            sys.exit('the second round should fix only the bug: %s' % second)
+        if (first['verdict'], second.get('verdict'), second.get('fixed')) != ('failed', 'passed', bugs):
+            sys.exit('the second round should fix only the bugs: %s' % second)
     else:
         print('lazarus skipped: lazbuild not found')
     with open(os.path.join(ROOT, 'examples', 'web-and-api', 'steps.json'), encoding='utf-8') as f:

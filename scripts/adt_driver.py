@@ -560,7 +560,7 @@ def act_check(step, n):
         except UnicodeDecodeError:
             lines = b.decode('mbcs', 'replace').splitlines()
         hit = [x for x in lines if (re.search(step['text'][3:], x, re.I) if step['text'].startswith('re:') else step['text'].lower() in x.lower())]
-        return {'expected': step['text'], 'observed': hit[-1][:300] if hit else 'no such line (%d lines)' % len(lines), 'ok': bool(hit), 'shot': shot(n, 'check')}
+        return {'expected': step['text'], 'observed': hit[-1][:300] if hit else 'no such line (%d lines)' % len(lines), 'ok': bool(hit) == step.get('exists', True), 'shot': shot(n, 'check'), **({'expected': 'no line with ' + step['text']} if step.get('exists') is False else {})}
     if 'seen' in step:                                                     # owner-drawn value: the agent looked at the newest picture first
         return {'expected': step['text'], 'observed': step['seen'], 'by_eye': True, 'ok': same(step['text'], str(step['seen'])), 'shot': shot(n, 'check')}
     if 'text' in step:

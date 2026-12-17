@@ -55,6 +55,7 @@ After each action the driver waits until the windows stop changing and the pictu
 | A window or control exists | `{"action": "check", "window": "re:warning"}` |
 | It must not exist | `{"action": "check", "target": {"text": "Delete"}, "exists": false, "wait": 1}` |
 | A line in a file the app wrote | `{"action": "check", "file": "data/people.csv", "text": "Mary Example"}`. The path starts at the working folder of the app |
+| A line must not be in the file | The same, with `"exists": false`. A file that does not exist still fails, because the path may be wrong |
 | An answer of the back end | `{"action": "check", "http": {"url": "/api/orders/1"}, "status": 200, "json": {"total": 27.0}}`. See [web-and-api.md](web-and-api.md) |
 | A value that is drawn | `{"action": "check", "text": "11", "seen": "11"}`. Take a screenshot first, read it, and write in `seen` what is really there. The documents show that it was read in the picture |
 

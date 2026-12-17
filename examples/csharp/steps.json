@@ -1,0 +1,13 @@
+[
+{"action": "set_text", "target": {"near": "Quantity"}, "value": "0", "note": "Type zero"},
+{"action": "click", "target": {"text": "Calculate"}, "note": "Click Calculate"},
+{"action": "check", "window": "re:warning", "note": "The app refuses zero"},
+{"action": "click", "target": {"text": "OK"}, "note": "Close the warning"},
+{"action": "set_text", "target": {"near": "Quantity"}, "value": "3", "note": "Type 3"},
+{"action": "set_text", "target": {"near": "Discount %"}, "value": "10", "note": "Discount of 10%"},
+{"action": "click", "target": {"text": "Calculate"}, "note": "Calculate again"},
+{"action": "check", "target": {"near": "Total"}, "text": "27.00", "note": "10% off"},
+{"action": "set_text", "target": {"near": "Discount %"}, "value": "15", "note": "Discount of 15%"},
+{"action": "click", "target": {"text": "Calculate"}, "note": "Calculate again"},
+{"action": "check", "target": {"near": "Total"}, "text": "25.50", "note": "15% off: this one finds the bug"}
+]

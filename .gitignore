@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.assisted-testing/
+voice_cache/
+*.skill
+*.exe

@@ -1,0 +1,63 @@
+{
+ "title": "Teste automatizado com a skill",
+ "app": "Delphi 2010",
+ "goal": "Do pedido até o manual pronto, em um sistema desktop feito em Delphi 2010. Este vídeo foi feito com a própria skill.",
+ "say": "Neste vídeo, a skill executa e testa, sozinha, um sistema desktop feito em Delphi 2010. E o próprio vídeo também foi feito por ela.",
+ "opening": [
+  {
+   "title": "Peça o teste com as suas palavras",
+   "code": "Você:\n\n> Execute o sistema e teste o cadastro de pessoas.\n> Depois gere o manual e o vídeo de treinamento.",
+   "say": "Uma frase basta: execute o sistema e teste tal processo. Ela descobre o resto e começa."
+  },
+  {
+   "title": "Ela conhece o projeto",
+   "code": "> python adt.py scan PROJETO\n\nlanguages       Delphi/Pascal: 27\nframeworks      VCL (Delphi)\nforms_with_sql  0 of 10 largest\nline_endings    CRLF: 27",
+   "say": "A skill lê o projeto e descobre a linguagem, o tipo de tela, como o código é organizado e como compilar."
+  },
+  {
+   "title": "Depois, consulta a memória",
+   "code": "> python adt.py recall --project PROJETO\n\n1. Campos TEdit sem nome: usar class + index\n2. Menu lateral, painel e avisos são desenhados\n3. OK do aviso é desenhado dentro do painel\n4. Picture taken during an animation",
+   "say": "Ela lembra do que aprendeu nos testes anteriores, para não errar de novo."
+  },
+  {
+   "title": "Abre o programa numa área separada",
+   "code": "> python adt.py start --exe Sistema.exe\n      --session sessoes/03 --mirror",
+   "say": "O programa abre numa área separada do Windows. O seu mouse e o seu teclado ficam livres."
+  }
+ ],
+ "ending": [
+  {
+   "title": "Todas as conferências aprovadas",
+   "code": "> check\n\nOK  Senha errada: o acesso é negado\nOK  Painel inicial aberto\nOK  Painel antes: 10 pessoas\nOK  Nome em branco: a gravação é recusada\nOK  Pessoa gravada no arquivo do sistema\nOK  Nome continua na tela depois de salvar\nOK  Painel depois: 11 pessoas\nOK  Gráfico de pessoas por UF: 11",
+   "say": "No fim, oito conferências, todas aprovadas, na tela e no arquivo gravado."
+  },
+  {
+   "title": "Gera o manual e a apresentação",
+   "code": "> python adt.py finish --project PROJETO\n      --session sessoes/03 --notes notas.json\n\nmanual.html         manual.pdf\npresentation.html   presentation.pdf\nfilm.gif            film.mp4",
+   "say": "Com os prints do teste, ela monta o manual, a apresentação e o filme."
+  },
+  {
+   "title": "Cria o vídeo de treinamento",
+   "code": "> python adt.py training --session sessoes/03\n      --notes notas.json --out treinamento\n\ntraining.mp4          vídeo legendado\ntraining.srt          legendas\ntraining_script.md    roteiro de fala",
+   "say": "E cria o vídeo de treinamento, com uma legenda para cada passo."
+  },
+  {
+   "title": "Quer narrado? A própria skill narra",
+   "code": "> python adt.py training ... --voice auto\n\n  voz do Windows, sem internet e sem conta\n\n> python adt.py training ... --audio minhas_vozes\n\n  a sua voz, um arquivo por cena",
+   "say": "Se quiser narração, é só pedir. A skill usa uma voz do Windows, ou a sua gravação."
+  },
+  {
+   "title": "Guarda o que aprendeu e sugere melhorias",
+   "code": "> python adt.py learn --project PROJETO\n      --title \"OK do aviso é desenhado no painel\"\n      --fix \"Usar click_xy no botão\"\n\n> python adt.py suggest --project PROJETO\n\n  sugestões com a prova de cada uma",
+   "say": "Ela anota o que aprendeu e sugere o que melhoraria os testes do projeto. Mas só cria ou altera algo se você autorizar."
+  }
+ ],
+ "closing": [
+  "Peça com uma frase: execute o sistema e teste tal processo.",
+  "Acompanhe ao vivo, sem parar o seu trabalho.",
+  "Confira o resultado na tela e no dado gravado.",
+  "Receba manual, apresentação e vídeo. Nada é criado no projeto sem a sua autorização.",
+  "Este vídeo foi feito com a skill assisted-desktop-testing."
+ ],
+ "closing_say": "Resumindo: peça o teste, acompanhe ao vivo, confira o resultado e receba o manual, a apresentação e o vídeo. Este vídeo, com as legendas, foi feito pela própria skill."
+}

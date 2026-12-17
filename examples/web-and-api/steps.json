@@ -1,0 +1,19 @@
+[
+{"action": "tree"},
+{"action": "set_text", "target": {"near": "Customer", "class": "textbox"}, "value": "Mary Example", "note": "Fill in the customer"},
+{"action": "select", "target": {"id": "p"}, "value": "Tea", "note": "Choose Tea"},
+{"action": "set_text", "target": {"text": "Quantity"}, "value": "0", "note": "Type zero"},
+{"action": "click", "target": {"text": "Save order"}, "note": "Click Save order"},
+{"action": "check", "target": {"id": "m"}, "text": "Quantity must be greater than zero.", "note": "The page refuses zero"},
+{"action": "set_text", "target": {"text": "Quantity"}, "value": "4", "note": "Type 4"},
+{"action": "click", "target": {"text": "Save order"}, "note": "Save again", "record": 1},
+{"action": "check", "target": {"id": "m"}, "text": "re:Order \\d+ saved", "note": "The page confirms"},
+{"action": "check", "target": {"text": "18.00"}, "note": "The total is in the list"},
+{"action": "check", "http": {"url": "/api/orders"}, "json": {"0.customer": "Mary Example", "0.total": 18.0}, "note": "The back end has the order"},
+{"action": "check", "http": {"url": "/api/orders", "json": {"customer": "", "price": 1, "quantity": 1}}, "status": 400, "json": {"error": "Fill in the customer."}, "note": "The back end refuses an empty customer"},
+{"action": "check", "http": {"url": "/api/orders", "json": {"customer": "X", "price": 1, "quantity": 0}}, "status": 400, "note": "The back end refuses zero"},
+{"action": "http", "http": {"url": "/api/orders"}, "save": {"who": "0.customer"}},
+{"action": "set_text", "target": {"id": "c"}, "value": "${who}", "note": "Saved value"},
+{"action": "http", "http": {"url": "/api/orders/1", "method": "DELETE"}},
+{"action": "click", "target": {"text": "Nothing"}, "wait": 1, "optional": true}
+]

@@ -1,0 +1,78 @@
+# assisted-desktop-testing
+
+An agent skill that runs an application and tests it live from one sentence, proves the result and writes the manual, the presentation and the training video. It covers Windows desktop apps, web pages and back ends.
+
+Checked with Delphi 2010 (VCL), C# Windows Forms, WPF and Avalonia, a web page and an HTTP back end. Qt, Electron, MFC, Java and VB6 use the same Windows interfaces and were not checked one by one.
+
+Author: Washington Felipe Espírito Santo, OraSystems. Version 1.2.0. License: [MIT](LICENSE).
+
+![Live test of a desktop app: the steps at the left, the app at the right](examples/desktop-delphi/live-test.gif)
+
+See the [examples](examples/README.md): steps, manual, presentation and training video made by the skill.
+
+[Português](#português)
+
+## Requirements
+
+- Windows 10 or 11 and Python 3.9 or newer.
+- Python packages: run `python scripts/adt.py doctor --install`.
+- Web pages: `python scripts/adt.py doctor --web --install`. It uses the Edge or Chrome you already have.
+- Optional: Edge or Chrome (PDF) and ffmpeg (MP4 and training video).
+
+## Install
+
+```
+git clone https://github.com/WashingtonFelipe/assisted-desktop-testing
+cd assisted-desktop-testing
+python install.py
+```
+
+`python install.py` copies the skill to the folder each tool reads. Use `--tool NAME` for one tool, `--project FOLDER` to share it with a team, or `--dest FOLDER` for any other tool.
+
+| Tool | Inside a project | For the user | Source |
+|---|---|---|---|
+| Claude Code | `.claude/skills` | `~/.claude/skills` | [docs](https://code.claude.com/docs/en/skills) |
+| Cursor | `.cursor/skills` | `~/.cursor/skills` | [docs](https://cursor.com/docs/skills.md) |
+| OpenAI Codex | `.agents/skills` | `~/.agents/skills` | [docs](https://developers.openai.com/codex/skills) |
+| Gemini CLI | `.gemini/skills` | `~/.gemini/skills` | [docs](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
+| Google Antigravity | `.agents/skills` | `~/.gemini/config/skills` | [docs](https://antigravity.google/docs/customization-discovery/) |
+| GitHub Copilot, VS Code | `.github/skills` | `~/.copilot/skills` | [docs](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) |
+| Grok Build | use `--dest` | use `--dest` | [changelog](https://x.ai/build/changelog) |
+
+Grok Build reads skills, but we did not find its folder in the official documentation. Check it with the `/skills` command and use `--dest`.
+
+The format is the open [Agent Skills specification](https://agentskills.io/specification): one `SKILL.md`, with `scripts`, `references` and `assets` read only when needed.
+
+## Use
+
+Ask your agent: "Run the system and test the order process", "Test this page and check if the back end refuses the same things", or "Make a training video of how to register a customer, narrated".
+
+It asks before creating or changing anything in your project. After a test it can suggest what would make the project easier to test, and it waits for your answer.
+
+To try it without a project of your own, compile `assets/sample-app/SampleOrders.cs` or run `python assets/sample-web/app.py`. Each has one bug on purpose.
+
+## Privacy
+
+Everything runs on your PC. The skill uses the network only for the app you test, for the Python packages when you ask for them, and for ElevenLabs if you choose that voice: then the sentences of the narrator go to that service. Look at the pictures before you share a document.
+
+---
+
+## Português
+
+Skill que executa o sistema e testa ao vivo a partir de uma frase, prova o resultado e entrega manual, apresentação e vídeo de treinamento. Cobre sistemas desktop do Windows, páginas web e backend.
+
+Conferida com Delphi 2010 (VCL), C# Windows Forms, WPF e Avalonia, uma página web e um backend HTTP. Qt, Electron, MFC, Java e VB6 usam as mesmas interfaces do Windows e não foram conferidos um a um.
+
+Autor: Washington Felipe Espírito Santo, OraSystems. Versão 1.2.0. Licença: [MIT](LICENSE). Veja os [exemplos](examples/README.md).
+
+**Precisa de:** Windows 10 ou 11 e Python 3.9 ou mais novo. Os pacotes são instalados com `python scripts/adt.py doctor --install`. Para páginas web, acrescente `--web`. Edge ou Chrome geram o PDF, e o ffmpeg gera o MP4 e o vídeo de treinamento.
+
+**Instalar:** `python install.py` copia a skill para a pasta que cada ferramenta lê (tabela acima). Use `--tool NOME` para uma ferramenta, `--project PASTA` para dividir com a equipe e `--dest PASTA` para qualquer outra. No Grok Build, confirme a pasta com o comando `/skills`, porque não a encontramos na documentação oficial.
+
+**Usar:** peça ao seu agente, por exemplo: "Execute o sistema e teste o processo de pedido", "Teste essa página e veja se o backend recusa as mesmas coisas", ou "Faça um vídeo de treinamento de como cadastrar um cliente, narrado".
+
+**Vídeo de treinamento:** o padrão é só legendado. Se quiser narração, a própria skill narra com uma voz do Windows, sem internet e sem conta, com uma voz natural pela sua conta da ElevenLabs, ou com a sua gravação.
+
+**Autorização:** ela pergunta antes de criar ou alterar qualquer coisa no projeto. Depois do teste, pode sugerir o que deixaria o projeto mais fácil de testar, e espera a sua resposta.
+
+**Privacidade:** tudo roda no seu computador. A skill só usa a rede para falar com o sistema testado para baixar os pacotes do Python, quando você pede, e para a ElevenLabs, se você escolher essa voz: aí as falas vão para esse serviço. Olhe os prints antes de enviar um documento a alguém.
